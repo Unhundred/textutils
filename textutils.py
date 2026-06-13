@@ -24,3 +24,8 @@ def to_slug(text: str) -> str:
     text = re.sub(r"[\s_]+", "-", text)
     text = text.strip("-")
     return text
+
+
+def strip_whitespace(text: str) -> str:
+    """Strip leading/trailing whitespace and collapse internal runs to a single space."""
+    return re.sub(r"\s+", " ", text).strip()

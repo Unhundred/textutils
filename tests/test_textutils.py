@@ -1,4 +1,4 @@
-from textutils import word_count, to_title_case, is_palindrome, to_slug
+from textutils import word_count, to_title_case, is_palindrome, to_slug, strip_whitespace
 
 
 def test_word_count():
@@ -22,3 +22,9 @@ def test_to_slug():
     assert to_slug("Hello World!") == "hello-world"
     assert to_slug("  spaces  ") == "spaces"
     assert to_slug("Python 3.11") == "python-311"
+
+
+def test_strip_whitespace():
+    assert strip_whitespace("  hello   world  ") == "hello world"
+    assert strip_whitespace("no extra") == "no extra"
+    assert strip_whitespace("\t tabs \n and newlines \t") == "tabs and newlines"
